@@ -1,0 +1,7 @@
+
+CREATE TABLE feasibility_import.ctms_compound (
+	COMPOUND TEXT, 
+	ETL_BY TEXT, 
+	ETL_AT TIMESTAMP WITHOUT TIME ZONE
+)
+
