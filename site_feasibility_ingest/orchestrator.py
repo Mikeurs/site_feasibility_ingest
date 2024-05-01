@@ -53,24 +53,44 @@ def orchestrate(config: dict, secrets: dict) -> None:
             # pylint: disable=broad-exception-caught
             # Catch any exception for the given query, log it, and move to the next
             try:
+                # Query data from source database
                 with open(query["file"], "r", encoding="utf8") as f:
                     sql = f.read()
                 logger.info(f"Querying and fetching all data from {source_name}")
                 result = source.query(sql)
-                logger.info(f"Query successful. Data has {len(result)} rows.")
                 if len(result) == 0:
                     raise RuntimeError(
                         f"No data returned from {source_name} database"
                         f" for query {query['target_table']}"
                     )
                 query_status["row_count"] = len(result)
-                logger.info(f"Truncating and reloading {query['target_table']}")
+
+                # Load to target database
                 update_control(staging, query["target_table"], False)
+                logger.info(f"Truncating and reloading {query['target_table']}")
                 staging.execute(
                     f"TRUNCATE TABLE {query['target_schema']}.{query['target_table']}"
                 )
                 staging.copy_from(result, query["target_schema"], query["target_table"])
                 staging.commit()
+                query_status.did_work()
+
+                # Verify row counts are equal
+                logger.info(
+                    f"Verifying row counts in {query['target_table']} are equal to dataframe"
+                )
+                target_count = staging.get_row_count(
+                    query["target_schema"], query["target_table"]
+                )
+                if len(result) != target_count:
+                    raise RuntimeError(
+                        f"Verification failed. Target table {query['target_table']} has "
+                        f"{target_count} rows but query result had {len(result)} rows."
+                    )
+                logger.info(
+                    "Verification passed. Both query result and "
+                    f"target table have {target_count} rows."
+                )
             except Exception as e:
                 logger.exception(e)
                 logger.warning(
@@ -81,7 +101,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 staging.connection.rollback()
             else:
                 logger.info(f"Ingestion complete for {query['target_table']}")
-                query_status.did_work()
+
             update_control(staging, query["target_table"], True)
             query_status.write()
 

@@ -94,3 +94,6 @@ class PsycopgDatabase:
             copy.set_types(types)
             for record in rows:
                 copy.write_row(record)
+
+    def get_row_count(self, schema: str, table: str):
+        return self.query(f"SELECT COUNT(*) FROM {schema}.{table}")[0][0]
