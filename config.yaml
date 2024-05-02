@@ -63,6 +63,10 @@ dev:
        target_table: citeline_investigator_metrics
        target_schema: feasibility_import
        active: true
+     - file: queries/beigene_investigator_kri.sql
+       target_table: beigene_investigator_kri
+       target_schema: feasibility_import
+       active: true
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest
   fernet_key: /.fernet_key
