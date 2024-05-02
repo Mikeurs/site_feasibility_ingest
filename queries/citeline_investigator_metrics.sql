@@ -29,6 +29,9 @@ SELECT [investigator_id]
       ,[total_past_trials_phase_III_IV]
       ,[total_past_trials_phase_IV]
       ,[regulatory_actions]
+      ,[investigator_specialties]
+      ,[investigator_disease_tier]
+      ,[trial_drugs]
       ,[matched_internal_nvestigator]
 	  ,'etl.user' AS etl_by
 	  ,GETDATE() AS etl_at
