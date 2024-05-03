@@ -3,6 +3,7 @@
 import logging
 import getpass
 import datetime
+from typing import Union
 from site_feasibility_ingest.oracle_database import OracleDatabase
 from site_feasibility_ingest.pyodbc_database import PyodbcDatabase
 from site_feasibility_ingest.postgres_database import PsycopgDatabase
@@ -23,7 +24,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
     Status.connect("site_feasibility_ingest", secrets["status_connection_str"])
 
     # Connect to target staging database
-    staging = PsycopgDatabase(secrets["staging_connection_str"])
+    staging = PsycopgDatabase(secrets["poc_site_feasibility"])
 
     for source_name, query_list in config["queries"].items():
         queries = [x for x in query_list if x["active"]]
@@ -33,6 +34,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
         logger.info(f"Starting ingestion for {source_name} database queries")
 
         # Connect to source
+        source: Union[PyodbcDatabase, OracleDatabase]
         if source_name == "CEDAR":
             source = OracleDatabase(secrets["cedar_connection"])
             source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA'  ,'', 'NA/Dummy'); END;")
