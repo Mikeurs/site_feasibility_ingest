@@ -3,6 +3,11 @@ dev:
   fernet_key: ~/.fernet_key
   email_recipients:
    - jonathan.tisack@beigene.com
+  smartsheets:
+   - id: "1677215628480388"
+     target_table: country_startup_time
+     target_schema: feasibility_import
+     active: true
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql

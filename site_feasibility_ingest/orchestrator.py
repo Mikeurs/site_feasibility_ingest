@@ -8,6 +8,8 @@ from site_feasibility_ingest.oracle_database import OracleDatabase
 from site_feasibility_ingest.pyodbc_database import PyodbcDatabase
 from site_feasibility_ingest.postgres_database import PsycopgDatabase
 from site_feasibility_ingest.status import Status
+from site_feasibility_ingest.read_smartsheet import get_smartsheet
+
 
 logger = logging.getLogger("orchestrator")
 
@@ -74,8 +76,6 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     f"TRUNCATE TABLE {query['target_schema']}.{query['target_table']}"
                 )
                 staging.copy_from(result, query["target_schema"], query["target_table"])
-                staging.commit()
-                query_status.did_work()
 
                 # Verify row counts are equal
                 logger.info(
@@ -93,6 +93,9 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     "Verification passed. Both query result and "
                     f"target table have {target_count} rows."
                 )
+
+                staging.commit()
+                query_status.did_work()
             except Exception as e:
                 logger.exception(e)
                 logger.warning(
@@ -108,6 +111,50 @@ def orchestrate(config: dict, secrets: dict) -> None:
             query_status.write()
 
         source.close()
+
+    # Ingest Smartsheets
+    logger.info("Starting ingestion for smartsheets")
+    for sheet in [x for x in config["smartsheets"] if x["active"]]:
+        try:
+            sheet_status = Status(sheet["target_table"])
+            result = get_smartsheet(secrets["smartsheet_key"], sheet)
+            update_control(staging, sheet["target_table"], False)
+            logger.info(f"Truncating and reloading {sheet['target_table']}")
+            staging.execute(
+                f"TRUNCATE TABLE {sheet['target_schema']}.{sheet['target_table']}"
+            )
+            staging.copy_from(result, sheet["target_schema"], sheet["target_table"])
+
+            # Verify row counts are equal
+            logger.info(
+                f"Verifying row counts in {sheet['target_table']} are equal to dataframe"
+            )
+            target_count = staging.get_row_count(
+                sheet["target_schema"], sheet["target_table"]
+            )
+            if len(result) != target_count:
+                raise RuntimeError(
+                    f"Verification failed. Target table {sheet['target_table']} has "
+                    f"{target_count} rows but API result had {len(result)} rows."
+                )
+            sheet_status["row_count"] = len(result)
+            logger.info(
+                "Verification passed. Both API result and "
+                f"target table have {target_count} rows."
+            )
+
+            staging.commit()
+            sheet_status.did_work()
+        except Exception as e:
+            logger.exception(e)
+            logger.warning(f"Ingestion failed for smartsheet {sheet['target_table']}")
+            sheet_status.error(repr(e))
+            staging.connection.rollback()
+        else:
+            logger.info(f"Ingestion complete for smartsheet {sheet['target_table']}")
+
+        update_control(staging, sheet["target_table"], True)
+        sheet_status.write()
 
     staging.close()
     Status.write_process_status()
