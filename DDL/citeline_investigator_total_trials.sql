@@ -1,0 +1,6 @@
+
+CREATE TABLE feasibility_import.citeline_investigator_total_trials (
+	investigator_id BIGINT, 
+	trial_id BIGINT
+)
+
