@@ -206,6 +206,8 @@ LEFT JOIN (SELECT [investigatorId],
 )
 SELECT 
 	inv.[investigatorId] AS investigator_id
+	,inv.investigatorFirstName as investigator_first_name
+	,inv.investigatorLastName as investigator_last_name
 	,inv.investigatorLastName+', '+ inv.investigatorFirstName+' '+inv.investigatorMiddleInitial AS investigator_full_name
 	,il.city
 	,il.state

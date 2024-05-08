@@ -1,6 +1,8 @@
 
 CREATE TABLE feasibility_import.citeline_investigator (
 	investigator_id BIGINT, 
+	investigator_first_name TEXT, 
+	investigator_last_name TEXT, 
 	investigator_full_name TEXT, 
 	city TEXT, 
 	state TEXT, 
