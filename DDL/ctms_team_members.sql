@@ -1,5 +1,5 @@
 
-CREATE TABLE rbqm_import.ctms_team_members (
+CREATE TABLE feasibility_import.ctms_team_members (
 	POS_ROW_ID TEXT, 
 	CONTACT_ROW_ID TEXT, 
 	STUDY_ROW_ID TEXT, 

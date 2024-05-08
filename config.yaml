@@ -26,6 +26,10 @@ dev:
        target_table: ctms_study
        target_schema: feasibility_import
        active: true
+     - file: queries/ctms_team_members.sql
+       target_table: ctms_team_members
+       target_schema: feasibility_import
+       active: true
     ClinicalAnalytics:
      - file: queries/citeline_investigator_id_to_trial_id.sql
        target_table: citeline_investigator_id_to_trial_id
