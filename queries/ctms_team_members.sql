@@ -9,6 +9,7 @@ psn.ROW_ID postn_row_id,
 c.FST_NAME fst_name,
 c.LAST_NAME last_name,
 c.email_addr email,
+ur.login as user_id,
 psh.role_cd role_nm,
 psh.start_dt,
 psh.end_dt,
@@ -21,6 +22,7 @@ INNER JOIN (SELECT ROW_ID FROM CTMS_CDA.v_s_cl_ptcl_ls st
 WHERE PAR_PTCL_ID IS NULL) RG  ON RG.row_id =psh.CL_PTCL_ID
 LEFT JOIN V_S_POSTN psn on psn.ROW_ID = psh.postn_id
 LEFT JOIN V_S_CONTACT c on c.ROW_ID=psn.pr_emp_id 
+LEFT JOIN CTMS_CDA.V_S_USER ur on c.ROW_ID=ur.ROW_ID
 UNION
 SELECT 
 psh.ROW_ID pos_row_id,
@@ -33,6 +35,7 @@ psn.ROW_ID postn_row_id,
 c.FST_NAME fst_name,
 c.LAST_NAME last_name,
 c.email_addr email,
+ur.login as user_id,
 psh.role_cd role_nm,
 psh.start_dt,
 psh.end_dt,
@@ -44,6 +47,7 @@ FROM CTMS_CDA.V_S_ST_POS_HST_LS psh
 INNER JOIN V_S_PTCL_SITE_LS st ON st.row_id = psh.PTCL_SITE_ID
 LEFT JOIN V_S_POSTN psn on psn.ROW_ID = psh.postn_id
 LEFT JOIN V_S_CONTACT c on c.ROW_ID=psn.pr_emp_id
+LEFT JOIN CTMS_CDA.V_S_USER ur on c.ROW_ID=ur.ROW_ID
 UNION
 SELECT 
 psh.ROW_ID pos_row_id,
@@ -56,6 +60,7 @@ psn.ROW_ID postn_row_id,
 c.FST_NAME fst_name,
 c.LAST_NAME last_name,
 c.email_addr email,
+ur.login as user_id,
 psh.role_cd role_nm,
 psh.start_dt,
 psh.end_dt,
@@ -68,3 +73,4 @@ INNER JOIN (SELECT ROW_ID, PAR_PTCL_ID FROM CTMS_CDA.v_s_cl_ptcl_ls st
 WHERE PAR_PTCL_ID IS NOT NULL) RG  on RG.row_id =psh.CL_PTCL_ID
 LEFT JOIN V_S_POSTN psn on psn.ROW_ID = psh.postn_id
 LEFT JOIN V_S_CONTACT c on c.ROW_ID=psn.pr_emp_id
+LEFT JOIN CTMS_CDA.V_S_USER ur on c.ROW_ID=ur.ROW_ID
