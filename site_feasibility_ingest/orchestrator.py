@@ -9,6 +9,7 @@ from site_feasibility_ingest.pyodbc_database import PyodbcDatabase
 from site_feasibility_ingest.postgres_database import PsycopgDatabase
 from site_feasibility_ingest.status import Status
 from site_feasibility_ingest.read_smartsheet import get_smartsheet
+from site_feasibility_ingest.read_xlsx import get_kri_xlsx_data
 
 
 logger = logging.getLogger("orchestrator")
@@ -155,6 +156,45 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
         update_control(staging, sheet["target_table"], True)
         sheet_status.write()
+
+    # Ingest XLSX files
+    logger.info("Starting ingestion for XLSX files")
+    try:
+        xlsx_status = Status("KRI XLSX")
+        target_schema = "feasibility_import"
+        target_table = "kri_xlsx"
+        result = get_kri_xlsx_data()
+        update_control(staging, target_table, False)
+        logger.info(f"Truncating and reloading {target_table}")
+        staging.execute(f"TRUNCATE TABLE {target_schema}.{target_table}")
+        staging.copy_from(result, target_schema, target_table)
+
+        # Verify row counts are equal
+        logger.info(f"Verifying row counts in {target_table} are equal to dataframe")
+        target_count = staging.get_row_count(target_schema, target_table)
+        if len(result) != target_count:
+            raise RuntimeError(
+                f"Verification failed. Target table {target_table} has "
+                f"{target_count} rows but API result had {len(result)} rows."
+            )
+        xlsx_status["row_count"] = len(result)
+        logger.info(
+            "Verification passed. Both xlsx file and "
+            f"target table have {target_count} rows."
+        )
+
+        staging.commit()
+        xlsx_status.did_work()
+    except Exception as e:
+        logger.exception(e)
+        logger.warning(f"Ingestion failed for file {target_table}")
+        xlsx_status.error(repr(e))
+        staging.connection.rollback()
+    else:
+        logger.info(f"Ingestion complete for file {target_table}")
+
+    update_control(staging, target_table, True)
+    xlsx_status.write()
 
     staging.close()
     Status.write_process_status()
