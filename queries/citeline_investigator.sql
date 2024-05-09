@@ -52,131 +52,131 @@ SELECT investigatorId,
 FROM [ClinicalAnalytics].[dbo].[inv_investigatorDiseaseTiers]
 GROUP BY investigatorId
 ),
-cte_past_trials AS (
+cte_past_trials AS(
 SELECT
-	ph_all.*
-	,phI_II.total_past_trials_phase_I_II
-	,phII_III.total_past_trials_phase_II_III
-	,phIII.total_past_trials_phase_III
-	,phIII_IV.total_past_trials_phase_III_IV
-	,phIV.total_past_trials_phase_IV
+	ph_all.investigatorId
+	,phI_II.total_trials_phase_I_II
+	,phII_III.total_trials_phase_II_III
+	,phIII.total_trials_phase_III
+	,phIII_IV.total_trials_phase_III_IV
+	,phIV.total_trials_phase_IV
 FROM (SELECT [investigatorId],
 			count(distinct trialId) AS total_past_trials
 	 FROM inv_pastTrials
 	 GROUP BY [investigatorId] ) ph_all
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_past_trials_phase_I_II
+		,count(distinct trialId) AS total_trials_phase_I_II
 FROM inv_pastTrials
 WHERE phase in ('I','I/II')
 GROUP BY [investigatorId] ) phI_II on ph_all.investigatorId = phI_II.investigatorId
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_past_trials_phase_II_III
+		,count(distinct trialId) AS total_trials_phase_II_III
 FROM inv_pastTrials
 WHERE phase in ('II','II/III')
 GROUP BY [investigatorId]) phII_III on ph_all.investigatorId = phII_III.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_past_trials_phase_III
+		,count(distinct trialId) AS total_trials_phase_III
 FROM inv_pastTrials
 WHERE phase in ('III')
 GROUP BY [investigatorId]) phIII on ph_all.investigatorId = phIII.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_past_trials_phase_III_IV
+		,count(distinct trialId) AS total_trials_phase_III_IV
 FROM inv_pastTrials
 WHERE phase in ('III', 'III/IV')
 GROUP BY [investigatorId]) phIII_IV on ph_all.investigatorId = phIII_IV.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_past_trials_phase_IV
+		,count(distinct trialId) AS total_trials_phase_IV
 FROM inv_pastTrials
 WHERE phase in ('IV')
 GROUP BY [investigatorId]) phIV on ph_all.investigatorId = phIV.investigatorId 
 ),
 cte_ongoing_trails AS (
 SELECT
-	ph_all.*
-	,phI_II.total_ongoing_trials_phase_I_II
-	,phII_III.total_ongoing_trials_phase_II_III
-	,phIII.total_ongoing_trials_phase_III
-	,phIII_IV.total_ongoing_trials_phase_III_IV
-	,phIV.total_ongoing_trials_phase_IV
+	ph_all.investigatorId
+	,phI_II.total_trials_phase_I_II
+	,phII_III.total_trials_phase_II_III
+	,phIII.total_trials_phase_III
+	,phIII_IV.total_trials_phase_III_IV
+	,phIV.total_trials_phase_IV
 FROM (SELECT [investigatorId],
 			count(distinct trialId) AS total_ongoing_trials
 	 FROM inv_ongoingTrials
 	 GROUP BY [investigatorId] ) ph_all
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_ongoing_trials_phase_I_II
+		,count(distinct trialId) AS total_trials_phase_I_II
 FROM inv_ongoingTrials
 WHERE phase in ('I','I/II')
 GROUP BY [investigatorId] ) phI_II on ph_all.investigatorId = phI_II.investigatorId
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_ongoing_trials_phase_II_III
+		,count(distinct trialId) AS total_trials_phase_II_III
 FROM inv_ongoingTrials
 WHERE phase in ('II','II/III')
 GROUP BY [investigatorId]) phII_III on ph_all.investigatorId = phII_III.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_ongoing_trials_phase_III
+		,count(distinct trialId) AS total_trials_phase_III
 FROM inv_ongoingTrials
 WHERE phase in ('III')
 GROUP BY [investigatorId]) phIII on ph_all.investigatorId = phIII.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_ongoing_trials_phase_III_IV
+		,count(distinct trialId) AS total_trials_phase_III_IV
 FROM inv_ongoingTrials
 WHERE phase in ('III', 'III/IV')
 GROUP BY [investigatorId]) phIII_IV on ph_all.investigatorId = phIII_IV.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_ongoing_trials_phase_IV
+		,count(distinct trialId) AS total_trials_phase_IV
 FROM inv_ongoingTrials
 WHERE phase in ('IV')
 GROUP BY [investigatorId]) phIV on ph_all.investigatorId = phIV.investigatorId 
 ),
-cte_plannedTrials  AS (
+cte_plannedTrials AS (
 SELECT
-	ph_all.*
-	,phI_II.total_planned_trials_phase_I_II
-	,phII_III.total_planned_trials_phase_II_III
-	,phIII.total_planned_trials_phase_III
-	,phIII_IV.total_planned_trials_phase_III_IV
-	,phIV.total_planned_trials_phase_IV
+	ph_all.investigatorId
+	,phI_II.total_trials_phase_I_II
+	,phII_III.total_trials_phase_II_III
+	,phIII.total_trials_phase_III
+	,phIII_IV.total_trials_phase_III_IV
+	,phIV.total_trials_phase_IV
 FROM (SELECT [investigatorId],
 			count(distinct trialId) AS total_planned_trials
 	 FROM inv_plannedTrials
 	 GROUP BY [investigatorId] ) ph_all
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_planned_trials_phase_I_II
+		,count(distinct trialId) AS total_trials_phase_I_II
 FROM inv_plannedTrials
 WHERE phase in ('I','I/II')
 GROUP BY [investigatorId] ) phI_II on ph_all.investigatorId = phI_II.investigatorId
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_planned_trials_phase_II_III
+		,count(distinct trialId) AS total_trials_phase_II_III
 FROM inv_plannedTrials
 WHERE phase in ('II','II/III')
 GROUP BY [investigatorId]) phII_III on ph_all.investigatorId = phII_III.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_planned_trials_phase_III
+		,count(distinct trialId) AS total_trials_phase_III
 FROM inv_plannedTrials
 WHERE phase in ('III')
 GROUP BY [investigatorId]) phIII on ph_all.investigatorId = phIII.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_planned_trials_phase_III_IV
+		,count(distinct trialId) AS total_trials_phase_III_IV
 FROM inv_plannedTrials
 WHERE phase in ('III', 'III/IV')
 GROUP BY [investigatorId]) phIII_IV on ph_all.investigatorId = phIII_IV.investigatorId 
 LEFT JOIN (
 SELECT  [investigatorId]
-		,count(distinct trialId) AS total_planned_trials_phase_IV
+		,count(distinct trialId) AS total_trials_phase_IV
 FROM inv_plannedTrials
 WHERE phase in ('IV')
 GROUP BY [investigatorId]) phIV on ph_all.investigatorId = phIV.investigatorId 
@@ -206,8 +206,6 @@ LEFT JOIN (SELECT [investigatorId],
 )
 SELECT 
 	inv.[investigatorId] AS investigator_id
-	,inv.investigatorFirstName as investigator_first_name
-	,inv.investigatorLastName as investigator_last_name
 	,inv.investigatorLastName+', '+ inv.investigatorFirstName+' '+inv.investigatorMiddleInitial AS investigator_full_name
 	,il.city
 	,il.state
@@ -223,25 +221,17 @@ SELECT
 	,cte_total_trials.total_past_trials
 	,cte_total_trials.total_planned_trials
 	,cte_total_trials.total_trials
-	,cte_plannedTrials.total_planned_trials_phase_I_II
-	,cte_plannedTrials.total_planned_trials_phase_II_III
-	,cte_plannedTrials.total_planned_trials_phase_III
-	,cte_plannedTrials.total_planned_trials_phase_III_IV
-	,cte_plannedTrials.total_planned_trials_phase_IV
-	,cte_ongoing_trails.total_ongoing_trials_phase_I_II
-	,cte_ongoing_trails.total_ongoing_trials_phase_II_III
-	,cte_ongoing_trails.total_ongoing_trials_phase_III
-	,cte_ongoing_trails.total_ongoing_trials_phase_III_IV
-	,cte_ongoing_trails.total_ongoing_trials_phase_IV
-	,cte_past_trials.total_past_trials_phase_I_II
-	,cte_past_trials.total_past_trials_phase_II_III
-	,cte_past_trials.total_past_trials_phase_III
-	,cte_past_trials.total_past_trials_phase_III_IV
-	,cte_past_trials.total_past_trials_phase_IV
+	,tot_phases.total_trials_phase_I_II
+	,tot_phases.total_trials_phase_II_III
+	,tot_phases.total_trials_phase_III
+	,tot_phases.total_trials_phase_III_IV
+	,tot_phases.total_trials_phase_IV
 	,cte_reg_act.regulatory_actions
 	,cte_inv_spec.investigator_specialties
 	,cte_inv_tier.investigator_disease_tier
 	,trial_drug.trial_drugs
+	,'etl.user' AS etl_by
+	,GETDATE() AS etl_at
 FROM inv_panel inv
 LEFT JOIN [dbo].[inv_investigatorLocation] iL on inv.investigatorId=il.investigatorId
 LEFT JOIN (SELECT investigatorId,
@@ -259,9 +249,6 @@ LEFT JOIN (SELECT investigatorId,
 		GROUP BY investigatorId) orgp on inv.investigatorId=orgp.investigatorId
 LEFT JOIN inv_investigatorPrimaryOrganization primorg on inv.investigatorId=primorg.investigatorId
 LEFT JOIN cte_total_trials on inv.investigatorId=cte_total_trials.investigatorId 
-LEFT JOIN cte_plannedTrials on inv.investigatorId=cte_plannedTrials.investigatorId 
-LEFT JOIN cte_ongoing_trails on inv.investigatorId=cte_ongoing_trails.investigatorId
-LEFT JOIN cte_past_trials on inv.investigatorId=cte_past_trials.investigatorId
 LEFT JOIN cte_reg_act on inv.investigatorId=cte_reg_act.investigatorId
 LEFT JOIN cte_inv_spec on inv.investigatorId=cte_inv_spec.investigatorId
 LEFT JOIN cte_inv_tier on inv.investigatorId=cte_inv_tier.investigatorId
@@ -275,4 +262,15 @@ LEFT JOIN (SELECT c1.investigator_id
 		LEFT JOIN trial_drugs on inv_trials.trial_id=trial_drugs.trial_id
 			) c1 
 			GROUP BY c1.investigator_id)  AS trial_drug on inv.investigatorId=trial_drug.investigator_id
+LEFT JOIN (SELECT inv.investigatorId,
+		sum(coalesce(CTE_past.total_trials_phase_I_II,0)+coalesce(CTE_ongo.total_trials_phase_I_II,0)+coalesce(CTE_plan.total_trials_phase_I_II,0)) total_trials_phase_I_II,
+		sum(coalesce(CTE_past.total_trials_phase_II_III,0)+coalesce(CTE_ongo.total_trials_phase_II_III,0)+coalesce(CTE_plan.total_trials_phase_II_III,0)) total_trials_phase_II_III,
+		sum(coalesce(CTE_past.total_trials_phase_III,0)+coalesce(CTE_ongo.total_trials_phase_III,0)+coalesce(CTE_plan.total_trials_phase_III,0)) total_trials_phase_III,
+		sum(coalesce(CTE_past.total_trials_phase_III_IV,0)+coalesce(CTE_ongo.total_trials_phase_III_IV,0)+coalesce(CTE_plan.total_trials_phase_III_IV,0)) total_trials_phase_III_IV,
+		sum(coalesce(CTE_past.total_trials_phase_IV,0)+coalesce(CTE_ongo.total_trials_phase_IV,0)+coalesce(CTE_plan.total_trials_phase_IV,0)) total_trials_phase_IV
+FROM inv_panel inv
+LEFT JOIN cte_past_trials CTE_past on CTE_past.investigatorId=inv.investigatorId
+LEFT JOIN cte_ongoing_trails CTE_ongo on CTE_ongo.investigatorId=inv.investigatorId
+LEFT JOIN cte_plannedTrials CTE_plan on CTE_plan.investigatorId=inv.investigatorId
+GROUP BY inv.investigatorId) tot_phases on tot_phases.investigatorId=inv.investigatorId
 order by 1
