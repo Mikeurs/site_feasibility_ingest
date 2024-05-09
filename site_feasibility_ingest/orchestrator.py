@@ -160,7 +160,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
     # Ingest XLSX files
     logger.info("Starting ingestion for XLSX files")
     try:
-        xlsx_status = Status("KRI XLSX")
+        xlsx_status = Status("kri excel files")
         target_schema = "feasibility_import"
         target_table = "kri_xlsx"
         result = get_kri_xlsx_data()
@@ -195,6 +195,22 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
     update_control(staging, target_table, True)
     xlsx_status.write()
+
+    # Run stored procedure to refresh views
+    logger.info("Calling stored procedure refresh_views()")
+    try:
+        proc_status = Status("stored procedure refresh_views()")
+        staging.execute("CALL feasibility_import.refresh_views()")
+        staging.commit()
+        proc_status.did_work()
+    except Exception as e:
+        logger.exception(e)
+        logger.warning("Call to stored procedure refresh_views() failed")
+        proc_status.error(repr(e))
+        staging.connection.rollback()
+    else:
+        logger.info("Stored procedure refresh_views() ran successfully")
+    proc_status.write()
 
     staging.close()
     Status.write_process_status()
