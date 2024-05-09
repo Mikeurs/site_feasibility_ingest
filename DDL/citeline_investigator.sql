@@ -18,14 +18,16 @@ CREATE TABLE feasibility_import.citeline_investigator (
 	total_past_trials FLOAT(53), 
 	total_planned_trials FLOAT(53), 
 	total_trials BIGINT, 
-	total_trials_phase_I_II FLOAT(53), 
-	total_trials_phase_II_III FLOAT(53), 
-	total_trials_phase_III FLOAT(53), 
-	total_trials_phase_III_IV FLOAT(53), 
-	total_trials_phase_IV FLOAT(53), 
+	total_trials_phase_I_II BIGINT, 
+	total_trials_phase_II_III BIGINT, 
+	total_trials_phase_III BIGINT, 
+	total_trials_phase_III_IV BIGINT, 
+	total_trials_phase_IV BIGINT, 
 	regulatory_actions TEXT, 
 	investigator_specialties TEXT, 
 	investigator_disease_tier TEXT, 
-	trial_drugs TEXT
+	trial_drugs TEXT, 
+	etl_by TEXT, 
+	etl_at TIMESTAMP WITHOUT TIME ZONE
 )
 
