@@ -1,4 +1,8 @@
-create view feasibility_import.investigator_reference_ctms_citeline_v as
+-- This view requires the fuzzystrmatch extension for the levenshtein function
+-- Install in a new database/schema with:
+-- CREATE EXTENSION fuzzystrmatch SCHEMA feasibility_import;
+
+create materialized view feasibility_import.investigator_reference_ctms_citeline_v as
 
 -- Clean citeline investigator data
 with cite as (
