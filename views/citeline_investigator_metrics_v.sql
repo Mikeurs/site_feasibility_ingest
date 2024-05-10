@@ -83,6 +83,7 @@ select
 	ci.email_addresses,
 	ci.phone_numbers,
 	ci.primary_organization_name,
+	ci.primary_organization_id,
 	ci.all_affiliated_site,
 	ci.investigator_specialties,
 	ci.investigator_disease_tier,
