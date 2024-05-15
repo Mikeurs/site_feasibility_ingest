@@ -4,34 +4,8 @@
 
 create materialized view feasibility_import.beigene_investigator_kri_v as
 
--- Get percentiles from the KRI data
-with kri_percentiles as (
-select
-	*
-from
-	feasibility_import.crosstab
-(
-  'select distinct ctms_site_row_id, kriname, NULLIF(percentile, ''NaN'') from feasibility_import.kri_xlsx order by 1',
-	'select distinct kriname from feasibility_import.kri_xlsx order by 1'
-)
-as
-(
-    ctms_site_row_id text,
-	AERATE_percentile float8,
-	DET_percentile float8,
-	ERRATE_percentile float8,
-	IPDRATE_percentile float8,
-	MQRT_percentile float8,
-	MVRATE_percentile float8,
-	SAERATE_percentile float8,
-	SDRATE_percentile float8,
-	SFRATE_percentile float8,
-	SQRATE_percentile float8,
-	TDRATE_percentile float8
-)
-),
 -- Get scores from the KRI data
-kri_scores as (
+with kri_scores as (
 select
 	*
 from
@@ -56,17 +30,31 @@ as
 	TDRATE_score float8
 )
 ),
--- Get enrollment rates from KRI data
+-- Get enrollment scores from KRI data
 kri_enrollment as (
 select distinct
 	ctms_site_row_id,
-	krivalue as enrollment_rate,
 	score as enrollment_performance
 from 
 	feasibility_import.kri_xlsx
 where 
 	kriname = 'ERRATE'
-
+),
+-- Get average of KRI scores per investigator-site
+-- Excluding AERATE (per spec) and ERRATE since it's not a KRI
+kri_average as (
+select
+	ctms_site_row_id,
+	AVG(score) as quality_per_investigator_site
+from
+	feasibility_import.kri_xlsx
+where
+	kriname in ('MVRATE', 'SDRATE', 'SFRATE', 'IPDRATE', 'TDRATE', 'SAERATE', 'MQRT', 'SQRATE', 'DET')
+	and 
+	score is not null
+	and
+	score != 'NaN'
+group by ctms_site_row_id
 ),
 -- Get a CRA name for each site from ctms_team_members
 cra as (
@@ -93,27 +81,17 @@ select
 	ctms_study_sites.pi_email as investigator_email,
 	ctms_study_sites.site_name,
 	ctms_study_sites.study_site_num as site_number,
-	kri_percentiles.ipdrate_percentile,
+	kri_average.quality_per_investigator_site,
 	kri_scores.ipdrate_score,
-	kri_percentiles.tdrate_percentile,
 	kri_scores.tdrate_score,
-	kri_percentiles.sdrate_percentile,
 	kri_scores.sdrate_score,
-	kri_percentiles.aerate_percentile,
 	kri_scores.aerate_score,
-	kri_percentiles.saerate_percentile,
 	kri_scores.saerate_score,
-	kri_percentiles.mvrate_percentile,
 	kri_scores.mvrate_score,
-	kri_percentiles.sfrate_percentile,
 	kri_scores.sfrate_score,
-	kri_percentiles.det_percentile,
 	kri_scores.det_score,
-	kri_percentiles.sqrate_percentile,
 	kri_scores.sqrate_score,
-	kri_percentiles.mqrt_percentile,
 	kri_scores.mqrt_score,
-	kri_enrollment.enrollment_rate,
 	kri_enrollment.enrollment_performance
 from
 	feasibility_import.investigator_reference_ctms_citeline_v inv_ref
@@ -123,11 +101,11 @@ left join feasibility_import.ctms_study on
 	ctms_study_sites.study_row_id = ctms_study.ctms_study_row_id
 left join cra on
 	inv_ref.ctms_site_row_id = cra.ctms_site_row_id
-left join kri_percentiles on
-	inv_ref.ctms_site_row_id = kri_percentiles.ctms_site_row_id
 left join kri_scores on
 	inv_ref.ctms_site_row_id = kri_scores.ctms_site_row_id
 left join kri_enrollment on
 	inv_ref.ctms_site_row_id = kri_enrollment.ctms_site_row_id
+left join kri_average on
+	inv_ref.ctms_site_row_id = kri_average.ctms_site_row_id
 where
 	inv_ref.investigator_id is not null

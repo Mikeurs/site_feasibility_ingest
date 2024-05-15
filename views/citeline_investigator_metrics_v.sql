@@ -31,12 +31,12 @@ from
 group by
 	investigator_id
 ),
--- Get the enrollment metric for each matched citeline investigator
+-- Enrollment metric for each matched citeline investigator
 enrollment_per_site as (
 select
 	inv_ref.ctms_site_row_id,
 	inv_ref.investigator_id,
-	kri.krivalue
+	kri.score
 from
 	feasibility_import.investigator_reference_ctms_citeline_v inv_ref
 join feasibility_import.kri_xlsx kri on
@@ -46,21 +46,21 @@ where
 	and 
 kri.kriname = 'ERRATE'
 	and 
-kri.krivalue is not null
+kri.score is not null
 	and
-kri.krivalue != 'NaN'
+kri.score != 'NaN'
 ),
--- Average enrollment value per investigator
+-- Average enrollment score per investigator
 enrollment_per_inv as (
 select
 	investigator_id,
-	avg(krivalue) as enrollment_per_investigator
+	avg(score) as enrollment_per_investigator
 from
 	enrollment_per_site
 group by
 	investigator_id
 ),
--- Get flag for citeline investigator ids that have been matched to bgne investigators
+-- Flag for citeline investigator ids that have been matched to bgne investigators
 matched_inv as (
 select
 	distinct investigator_id,
@@ -69,37 +69,48 @@ from
 	feasibility_import.investigator_reference_ctms_citeline_v
 where
 	investigator_id is not null
+),
+-- Count of Beigene trials per investigator for matched investigators
+beigene_trials as (
+select
+	inv_ref.investigator_id,
+	count(distinct inv_ref.ctms_site_row_id) 
+		as total_beigene_trials_per_investigator
+from
+	feasibility_import.investigator_reference_ctms_citeline_v inv_ref
+group by
+	inv_ref.investigator_id
 )
-
+-- Final table
 select
 	ci.investigator_id,
 	ci.investigator_full_name,
-	coalesce(matched_inv.matched, 'N')
-		as matched_internal_investigator,
 	ci.city,
 	ci.state,
 	ci.country,
 	ci.postal_code,
 	ci.email_addresses,
 	ci.phone_numbers,
+	ci.all_affiliated_site,
 	ci.primary_organization_name,
 	ci.primary_organization_id,
-	ci.all_affiliated_site,
-	ci.investigator_specialties,
-	ci.investigator_disease_tier,
-	ci.trial_drugs,
-	ci.regulatory_actions,
-	ci.total_trials,
-	ci.total_planned_trials,
 	ci.total_ongoing_trials,
 	ci.total_past_trials,
+	ci.total_planned_trials,
+	ci.total_trials,
 	ci.total_trials_phase_i_ii,
 	ci.total_trials_phase_ii_iii,
 	ci.total_trials_phase_iii,
 	ci.total_trials_phase_iii_iv,
 	ci.total_trials_phase_iv,
+	ci.regulatory_actions,
+	ci.investigator_specialties,
+	ci.investigator_disease_tier,
+	ci.trial_drugs,
+	coalesce(matched_inv.matched, 'N') as matched_internal_investigator,
 	quality_per_inv.quality_per_investigator,
-	enrollment_per_inv.enrollment_per_investigator
+	enrollment_per_inv.enrollment_per_investigator,
+	beigene_trials.total_beigene_trials_per_investigator
 from
 	feasibility_import.citeline_investigator ci
 left join matched_inv on
@@ -108,3 +119,5 @@ left join quality_per_inv on
 	ci.investigator_id = quality_per_inv.investigator_id
 left join enrollment_per_inv on
 	ci.investigator_id = enrollment_per_inv.investigator_id
+left join beigene_trials on
+	ci.investigator_id = beigene_trials.investigator_id
