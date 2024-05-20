@@ -39,16 +39,8 @@ dev:
        target_table: filter_investigators
        target_schema: feasibility_import
        active: true
-     - file: queries/filter_trial_countries.sql
-       target_table: filter_trial_countries
-       target_schema: feasibility_import
-       active: true
      - file: queries/filter_trial_drugs.sql
        target_table: filter_trial_drugs
-       target_schema: feasibility_import
-       active: true
-     - file: queries/filter_trial_government_mesh_terms.sql
-       target_table: filter_trial_government_mesh_terms
        target_schema: feasibility_import
        active: true
      - file: queries/filter_trial_mesh_terms.sql
@@ -57,10 +49,6 @@ dev:
        active: true
      - file: queries/filter_trial_panel_timing.sql
        target_table: filter_trial_panel_timing
-       target_schema: feasibility_import
-       active: true
-     - file: queries/filter_trial_regions.sql
-       target_table: filter_trial_regions
        target_schema: feasibility_import
        active: true
      - file: queries/filter_trial_sponsors.sql
@@ -77,14 +65,6 @@ dev:
        active: true
      - file: queries/citeline_phase.sql
        target_table: citeline_phase
-       target_schema: feasibility_import
-       active: true
-     - file: queries/citeline_investigator_ongoing_trials.sql
-       target_table: citeline_investigator_ongoing_trials
-       target_schema: feasibility_import
-       active: true
-     - file: queries/citeline_investigator_total_trials.sql
-       target_table: citeline_investigator_total_trials
        target_schema: feasibility_import
        active: true
      - file: queries/citeline_investigator.sql
