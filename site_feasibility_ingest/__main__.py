@@ -24,7 +24,7 @@ def main() -> None:
         "environment",
         type=str,
         help="Environment to run in",
-        choices=["dev", "test", "prod"],
+        choices=["workbench", "dev", "test", "prod"],
     )
     parser.add_argument(
         "--log",

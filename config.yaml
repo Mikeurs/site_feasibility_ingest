@@ -1,4 +1,4 @@
-dev:
+workbench:
   log_dir: ~/devlogs/site_feasibility_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
@@ -80,8 +80,167 @@ dev:
        target_table: beigene_investigator_kri
        target_schema: feasibility_import
        active: true
-test:
-  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest
+dev:
+  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - jonathan.tisack@beigene.com
+  smartsheets:
+   - id: "1677215628480388"
+     target_table: country_startup_time
+     target_schema: feasibility_import
+     active: true
+  queries:
+    CEDAR:
+     - file: queries/ctms_compound.sql
+       target_table: ctms_compound
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_regions.sql
+       target_table: ctms_regions
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_study_sites.sql
+       target_table: ctms_study_sites
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_study.sql
+       target_table: ctms_study
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_team_members.sql
+       target_table: ctms_team_members
+       target_schema: feasibility_import
+       active: true
+    ClinicalAnalytics:
+     - file: queries/citeline_investigator_id_to_trial_id.sql
+       target_table: citeline_investigator_id_to_trial_id
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_investigators.sql
+       target_table: filter_investigators
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_drugs.sql
+       target_table: filter_trial_drugs
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_mesh_terms.sql
+       target_table: filter_trial_mesh_terms
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_panel_timing.sql
+       target_table: filter_trial_panel_timing
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_sponsors.sql
+       target_table: filter_trial_sponsors
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_therapeutic_areas_disease.sql
+       target_table: filter_trial_therapeutic_areas_disease
+       target_schema: feasibility_import
+       active: true
+     - file: queries/citeline_indication.sql
+       target_table: citeline_indication
+       target_schema: feasibility_import
+       active: true
+     - file: queries/citeline_phase.sql
+       target_table: citeline_phase
+       target_schema: feasibility_import
+       active: true
+     - file: queries/citeline_investigator.sql
+       target_table: citeline_investigator
+       target_schema: feasibility_import
+       active: true
+    DSDI_DEV:
+     - file: queries/citeline_investigator_metrics.sql
+       target_table: citeline_investigator_metrics
+       target_schema: feasibility_import
+       active: true
+     - file: queries/beigene_investigator_kri.sql
+       target_table: beigene_investigator_kri
+       target_schema: feasibility_import
+       active: true
+test:
+  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/logs
+  fernet_key: /.fernet_key
+  email_recipients:
+   - jonathan.tisack@beigene.com
+  smartsheets:
+   - id: "1677215628480388"
+     target_table: country_startup_time
+     target_schema: feasibility_import
+     active: true
+  queries:
+    CEDAR:
+     - file: queries/ctms_compound.sql
+       target_table: ctms_compound
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_regions.sql
+       target_table: ctms_regions
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_study_sites.sql
+       target_table: ctms_study_sites
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_study.sql
+       target_table: ctms_study
+       target_schema: feasibility_import
+       active: true
+     - file: queries/ctms_team_members.sql
+       target_table: ctms_team_members
+       target_schema: feasibility_import
+       active: true
+    ClinicalAnalytics:
+     - file: queries/citeline_investigator_id_to_trial_id.sql
+       target_table: citeline_investigator_id_to_trial_id
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_investigators.sql
+       target_table: filter_investigators
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_drugs.sql
+       target_table: filter_trial_drugs
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_mesh_terms.sql
+       target_table: filter_trial_mesh_terms
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_panel_timing.sql
+       target_table: filter_trial_panel_timing
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_sponsors.sql
+       target_table: filter_trial_sponsors
+       target_schema: feasibility_import
+       active: true
+     - file: queries/filter_trial_therapeutic_areas_disease.sql
+       target_table: filter_trial_therapeutic_areas_disease
+       target_schema: feasibility_import
+       active: true
+     - file: queries/citeline_indication.sql
+       target_table: citeline_indication
+       target_schema: feasibility_import
+       active: true
+     - file: queries/citeline_phase.sql
+       target_table: citeline_phase
+       target_schema: feasibility_import
+       active: true
+     - file: queries/citeline_investigator.sql
+       target_table: citeline_investigator
+       target_schema: feasibility_import
+       active: true
+    DSDI_DEV:
+     - file: queries/citeline_investigator_metrics.sql
+       target_table: citeline_investigator_metrics
+       target_schema: feasibility_import
+       active: true
+     - file: queries/beigene_investigator_kri.sql
+       target_table: beigene_investigator_kri
+       target_schema: feasibility_import
+       active: true

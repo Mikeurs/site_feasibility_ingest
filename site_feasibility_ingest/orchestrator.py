@@ -27,7 +27,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
     Status.connect("site_feasibility_ingest", secrets["status_connection_str"])
 
     # Connect to target staging database
-    staging = PsycopgDatabase(secrets["site_feasibility"])
+    staging = PsycopgDatabase(secrets["feasibility_connection_str"])
 
     for source_name, query_list in config["queries"].items():
         queries = [x for x in query_list if x["active"]]
