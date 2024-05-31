@@ -1,14 +1,19 @@
 astroid==3.1.0
 asttokens==2.4.1
 bandit==1.7.8
+certifi==2024.2.2
 cffi==1.16.0
+charset-normalizer==3.3.2
 comm==0.2.2
 cryptography==42.0.5
 debugpy==1.8.1
 decorator==5.1.1
 dill==0.3.8
+et-xmlfile==1.1.0
 exceptiongroup==1.2.1
 executing==2.0.1
+greenlet==3.0.3
+idna==3.7
 importlib_metadata==7.1.0
 ipykernel==6.29.4
 ipython==8.18.1
@@ -24,6 +29,7 @@ mypy==1.10.0
 mypy-extensions==1.0.0
 nest-asyncio==1.6.0
 numpy==1.26.4
+openpyxl==3.1.2
 oracledb==2.1.2
 packaging==24.0
 pandas==2.2.2
@@ -46,8 +52,12 @@ python-dateutil==2.9.0.post0
 pytz==2024.1
 PyYAML==6.0.1
 pyzmq==26.0.2
+requests==2.31.0
+requests-toolbelt==1.0.0
 rich==13.7.1
 six==1.16.0
+smartsheet-python-sdk==3.0.2
+SQLAlchemy==2.0.29
 stack-data==0.6.3
 stevedore==5.2.0
 tomli==2.0.1
@@ -57,5 +67,6 @@ traitlets==5.14.3
 types-PyYAML==6.0.12.20240311
 typing_extensions==4.11.0
 tzdata==2024.1
+urllib3==2.2.1
 wcwidth==0.2.13
 zipp==3.18.1
