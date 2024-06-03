@@ -163,7 +163,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
         xlsx_status = Status("kri excel files")
         target_schema = "feasibility_import"
         target_table = "kri_xlsx"
-        result = get_kri_xlsx_data()
+        result = get_kri_xlsx_data(config)
         update_control(staging, target_table, False)
         logger.info(f"Truncating and reloading {target_table}")
         staging.execute(f"TRUNCATE TABLE {target_schema}.{target_table}")

@@ -8,6 +8,11 @@ workbench:
      target_table: country_startup_time
      target_schema: feasibility_import
      active: true
+  files:
+    kri_score:
+      filepath: "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_score.xlsx"
+    kri_errate:
+      filepath: "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_errate.xlsx"
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql
@@ -90,6 +95,11 @@ dev:
      target_table: country_startup_time
      target_schema: feasibility_import
      active: true
+  files:
+    kri_score:
+      filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_score.xlsx"
+    kri_errate:
+      filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_errate.xlsx"
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql
@@ -172,6 +182,11 @@ test:
      target_table: country_startup_time
      target_schema: feasibility_import
      active: true
+  files:
+    kri_score:
+      filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_score.xlsx"
+    kri_errate:
+      filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_errate.xlsx"
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql

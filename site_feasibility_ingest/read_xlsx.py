@@ -2,12 +2,17 @@
 import pandas as pd
 
 
-def get_kri_xlsx_data() -> list[tuple]:
-    """Reads, transforms, returns KRI xlsx data from bgcrh"""
+def get_kri_xlsx_data(config: dict) -> list[tuple]:
+    """Reads, transforms, returns KRI xlsx data from bgcrh
+
+    Args:
+        config (dict): Config data from orchestrator
+
+    Returns:
+        list[tuple]: data to insert to database
+    """
     # Get score table
-    df = pd.read_excel(
-        "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_score.xlsx"
-    )
+    df = pd.read_excel(config["files"]["kri_score"]["filepath"])
     df = df.rename(columns={"Protocol Site Row Id#": "ctms_site_row_id"})
     df = df[["ctms_site_row_id", "KRIName", "KRIValue", "Percentile", "Score"]]
     df["ctms_site_row_id"] = df["ctms_site_row_id"].astype(str)
@@ -18,9 +23,7 @@ def get_kri_xlsx_data() -> list[tuple]:
     score = df.drop_duplicates()
 
     # Get errate table
-    df = pd.read_excel(
-        "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_errate.xlsx"
-    )
+    df = pd.read_excel(config["files"]["kri_errate"]["filepath"])
     df = df.rename(columns={"Protocol Site Row Id#": "ctms_site_row_id"})
     df = df[["ctms_site_row_id", "KRIName", "KRIValue", "Percentile", "Score"]]
     df["ctms_site_row_id"] = df["ctms_site_row_id"].astype(str)
