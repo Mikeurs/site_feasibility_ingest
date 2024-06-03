@@ -16,7 +16,7 @@ case $HOSTNAME in
         ENVIRONMENT="dev"
         TAG="$1"
         ;;
-    uw2c-dataexe-t)
+    uw2c-dataexe-v)
         ENVIRONMENT="test"
         TAG="staging"
         ;;
