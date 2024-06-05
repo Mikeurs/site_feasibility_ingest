@@ -9,7 +9,7 @@ The flow for implementing an update is:
 
 Create feature branch -> Merge to staging branch -> Merge to main branch. 
 
-Direct commits to staging and main are not allowed. Only merge to main from staging. Only merge complete features to staging.
+Direct commits to staging and main are not allowed. Only merge to main from staging. Increment the version number before merging to main. Only merge complete features to staging.
 
 ![](./docs/images/staging-gitflow.png)
 
