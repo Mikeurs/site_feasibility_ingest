@@ -8,11 +8,17 @@
 # 2) The fernet key file must exist at ~/.fernet_key.
 #
 # Usage: in dev environment, an argument must be supplied with
-# the branch name of the container to run. In test and prod,
-# no argument is required.
+# the tag name of the container to run. The tag will be the same
+# or similar to the branch the container is based on. In val
+# and prod, no argument is required.
 
 case $HOSTNAME in
     uw2c-dataexe-d)
+        if [ $# -eq 0 ]; then
+            echo "Error: must provide a tag name for the container to run when running in dev environment."
+            echo "Usage: $0 <tag-name>"
+            exit 1
+        fi
         ENVIRONMENT="dev"
         TAG="$1"
         ;;
@@ -32,7 +38,7 @@ esac
 
 podman run --pull=always \
 --rm \
---authfile ~/authfiles/site-feasibility-ingest-auth.json \
+--authfile ~/auth.json \
 --name site-feasibility-ingest \
 --network host \
 --mount type=bind,source=/home/svc.rsvc@beigenecorp.net/.fernet_key,target=/.fernet_key  \
