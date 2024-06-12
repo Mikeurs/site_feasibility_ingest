@@ -10,7 +10,7 @@ from site_feasibility_ingest import si_logging
 from site_feasibility_ingest.orchestrator import orchestrate
 
 logger = logging.getLogger("main")
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def main() -> None:

@@ -38,7 +38,9 @@ select distinct
 from 
 	feasibility_import.kri_xlsx
 where 
-	kriname = 'ERRATE'
+	kriname = 'ERRATE' AND
+	score IS NOT NULL AND
+	score <> 'NaN'::double precision
 ),
 -- Get average of KRI scores per investigator-site
 -- Excluding AERATE (per spec) and ERRATE since it's not a KRI

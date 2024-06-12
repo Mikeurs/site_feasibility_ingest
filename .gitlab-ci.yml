@@ -73,7 +73,4 @@ build-val:
 build-dev:
   extends: .docker-build
   rules:
-    - if: '$CI_COMMIT_BRANCH == "staging"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: never
+    - if: '$CI_COMMIT_BRANCH != "staging" && $CI_COMMIT_BRANCH != "main"'
