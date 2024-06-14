@@ -263,7 +263,7 @@ prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/SITE_FEASIBILITY_INGEST
   fernet_key: /.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - DSOE_SI@beigene.com
   smartsheets:
    - id: "1677215628480388"
      target_table: country_startup_time
