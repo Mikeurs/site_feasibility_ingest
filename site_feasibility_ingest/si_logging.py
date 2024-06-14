@@ -112,7 +112,7 @@ def setup(
     """
     handlers = []
     if dirpath is not None:
-        current_time = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SUTC")
+        current_time = dt.datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%SUTC")
         file = os.path.join(os.path.expanduser(dirpath), f"{current_time}.log.jsonl")
         handlers.append("file_json")
         config["handlers"]["file_json"]["filename"] = file
