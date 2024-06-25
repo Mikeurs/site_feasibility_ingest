@@ -94,12 +94,7 @@ order by
 -- Join citeline investigator ids to ctms data
 select
 	ctms_with_id.site_row_id as ctms_site_row_id,
-	top_matches.investigatorid as investigator_id,
-	ctms_with_id.investigatorlastname as investigator_last_name,
-	ctms_with_id.investigatorfirstname as investigator_first_name, 
-	ctms_with_id.streetaddress as street_address,
-	ctms_with_id.city as city,
-	ctms_with_id.country as country
+	top_matches.investigatorid as investigator_id
 from
 	ctms_with_id
 left join top_matches on

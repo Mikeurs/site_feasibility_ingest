@@ -73,7 +73,7 @@ select
 	inv_ref.investigator_id,
 	ctms_study_sites.pi_lst_name || ', ' || ctms_study_sites.pi_fst_name
 		as investigator_full_name,
-	inv_ref.country,
+	ctms_study_sites.country,
 	ctms_study.study_num as study,
 	ctms_study.study_indc_icd9 as indication,
 	ctms_study.portfolio,
