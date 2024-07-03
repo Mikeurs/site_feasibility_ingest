@@ -2,7 +2,7 @@ workbench:
   log_dir: ~/devlogs/site_feasibility_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   smartsheets:
    - id: "1677215628480388"
      target_table: country_startup_time
@@ -89,7 +89,7 @@ dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   smartsheets:
    - id: "1677215628480388"
      target_table: country_startup_time
@@ -176,7 +176,7 @@ test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   smartsheets:
    - id: "1677215628480388"
      target_table: country_startup_time
