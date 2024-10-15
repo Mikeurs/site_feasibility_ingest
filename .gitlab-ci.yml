@@ -74,3 +74,8 @@ build-dev:
   extends: .docker-build
   rules:
     - if: '$CI_COMMIT_BRANCH != "staging" && $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"'
+
+sast:
+  stage: test
+include:
+- template: Security/SAST.gitlab-ci.yml
