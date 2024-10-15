@@ -77,5 +77,8 @@ build-dev:
 
 sast:
   stage: test
+  cache: []
+  script:
+    - /analyzer run
 include:
 - template: Security/SAST.gitlab-ci.yml
