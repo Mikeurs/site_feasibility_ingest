@@ -1,7 +1,6 @@
-create or replace procedure feasibility_import.refresh_views()
-language plpgsql
-as
-$$
+CREATE OR REPLACE PROCEDURE feasibility_import.refresh_views()
+ LANGUAGE plpgsql
+AS $procedure$
 begin
  execute 'refresh materialized view feasibility_import.investigator_reference_ctms_citeline_v';
  execute 'refresh materialized view feasibility_import.beigene_investigator_kri_v';
@@ -16,4 +15,5 @@ begin
  execute 'refresh materialized view feasibility_import.filter_trialphase_v';
  execute 'refresh materialized view feasibility_import.filter_trialstatus_v';
 end;
-$$;
+$procedure$
+;

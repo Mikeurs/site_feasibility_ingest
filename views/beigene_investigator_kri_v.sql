@@ -2,112 +2,77 @@
 -- Install in a new database/schema with:
 -- CREATE EXTENSION tablefunc SCHEMA feasibility_import;
 
-create materialized view feasibility_import.beigene_investigator_kri_v as
+CREATE MATERIALIZED VIEW feasibility_import.beigene_investigator_kri_v
+TABLESPACE pg_default
+AS WITH kri_scores AS (
+         SELECT crosstab.ctms_site_row_id,
+            crosstab.aerate_score,
+            crosstab.det_score,
+            crosstab.errate_score,
+            crosstab.ipdrate_score,
+            crosstab.mqrt_score,
+            crosstab.mvrate_score,
+            crosstab.saerate_score,
+            crosstab.sdrate_score,
+            crosstab.sfrate_score,
+            crosstab.sqrate_score,
+            crosstab.tdrate_score
+           FROM feasibility_import.crosstab('select distinct ctms_site_row_id, kriname, NULLIF(score, ''NaN'') from feasibility_import.kri_xlsx order by 1'::text, 'select distinct kriname from feasibility_import.kri_xlsx order by 1'::text) crosstab(ctms_site_row_id text, aerate_score double precision, det_score double precision, errate_score double precision, ipdrate_score double precision, mqrt_score double precision, mvrate_score double precision, saerate_score double precision, sdrate_score double precision, sfrate_score double precision, sqrate_score double precision, tdrate_score double precision)
+        ), kri_enrollment AS (
+         SELECT DISTINCT kri_xlsx.ctms_site_row_id,
+            kri_xlsx.score AS enrollment_performance
+           FROM feasibility_import.kri_xlsx
+          WHERE kri_xlsx.kriname = 'ERRATE'::text AND kri_xlsx.score IS NOT NULL AND kri_xlsx.score <> 'NaN'::double precision
+        ), kri_average AS (
+         SELECT kri_xlsx.ctms_site_row_id,
+            avg(kri_xlsx.score) AS quality_per_investigator_site
+           FROM feasibility_import.kri_xlsx
+          WHERE (kri_xlsx.kriname = ANY (ARRAY['MVRATE'::text, 'SDRATE'::text, 'SFRATE'::text, 'IPDRATE'::text, 'TDRATE'::text, 'SAERATE'::text, 'MQRT'::text, 'SQRATE'::text, 'DET'::text])) AND kri_xlsx.score IS NOT NULL AND kri_xlsx.score <> 'NaN'::double precision
+          GROUP BY kri_xlsx.ctms_site_row_id
+        ), cra AS (
+         SELECT DISTINCT ON (ctms_team_members.site_row_id) ctms_team_members.site_row_id AS ctms_site_row_id,
+            (ctms_team_members.last_name || ', '::text) || ctms_team_members.fst_name AS cra_name
+           FROM feasibility_import.ctms_team_members
+          WHERE ctms_team_members.team_level = 'SITE_TEAM'::text AND ctms_team_members.role_nm = 'CRA'::text
+          ORDER BY ctms_team_members.site_row_id, ctms_team_members.start_dt DESC
+        )
+ SELECT inv_ref.ctms_site_row_id,
+    inv_ref.investigator_id,
+    (ctms_study_sites.pi_lst_name || ', '::text) || ctms_study_sites.pi_fst_name AS investigator_full_name,
+    ctms_study_sites.country,
+    ctms_study.study_num AS study,
+    ctms_study.study_indc_icd9 AS indication,
+    ctms_study.portfolio,
+    ctms_study.program,
+    ctms_study.study_phase AS phase,
+    cra.cra_name,
+    ctms_study_sites.pi_email AS investigator_email,
+    ctms_study_sites.site_name,
+    ctms_study_sites.study_site_num AS site_number,
+    kri_average.quality_per_investigator_site,
+    kri_scores.ipdrate_score,
+    kri_scores.tdrate_score,
+    kri_scores.sdrate_score,
+    kri_scores.aerate_score,
+    kri_scores.saerate_score,
+    kri_scores.mvrate_score,
+    kri_scores.sfrate_score,
+    kri_scores.det_score,
+    kri_scores.sqrate_score,
+    kri_scores.mqrt_score,
+    kri_enrollment.enrollment_performance,
+	bece_sf_mp_accounts.bece_url
+   FROM feasibility_import.investigator_reference_ctms_citeline_v inv_ref
+     LEFT JOIN feasibility_import.ctms_study_sites ON inv_ref.ctms_site_row_id = ctms_study_sites.site_row_id
+     LEFT JOIN feasibility_import.ctms_study ON ctms_study_sites.study_row_id = ctms_study.ctms_study_row_id
+     LEFT JOIN cra ON inv_ref.ctms_site_row_id = cra.ctms_site_row_id
+     LEFT JOIN kri_scores ON inv_ref.ctms_site_row_id = kri_scores.ctms_site_row_id
+     LEFT JOIN kri_enrollment ON inv_ref.ctms_site_row_id = kri_enrollment.ctms_site_row_id
+     LEFT JOIN kri_average ON inv_ref.ctms_site_row_id = kri_average.ctms_site_row_id
+	 LEFT JOIN feasibility_import.bece_sf_mp_accounts ON inv_ref.investigator_id = bece_sf_mp_accounts.citeline_investigator_id
+  WHERE inv_ref.investigator_id IS NOT NULL
+WITH DATA;
 
--- Get scores from the KRI data
-with kri_scores as (
-select
-	*
-from
-	feasibility_import.crosstab
-(
-  'select distinct ctms_site_row_id, kriname, NULLIF(score, ''NaN'') from feasibility_import.kri_xlsx order by 1',
-	'select distinct kriname from feasibility_import.kri_xlsx order by 1'
-)
-as
-(
-    ctms_site_row_id text,
-	AERATE_score float8,
-	DET_score float8,
-	ERRATE_score float8,
-	IPDRATE_score float8,
-	MQRT_score float8,
-	MVRATE_score float8,
-	SAERATE_score float8,
-	SDRATE_score float8,
-	SFRATE_score float8,
-	SQRATE_score float8,
-	TDRATE_score float8
-)
-),
--- Get enrollment scores from KRI data
-kri_enrollment as (
-select distinct
-	ctms_site_row_id,
-	score as enrollment_performance
-from 
-	feasibility_import.kri_xlsx
-where 
-	kriname = 'ERRATE' AND
-	score IS NOT NULL AND
-	score <> 'NaN'::double precision
-),
--- Get average of KRI scores per investigator-site
--- Excluding AERATE (per spec) and ERRATE since it's not a KRI
-kri_average as (
-select
-	ctms_site_row_id,
-	AVG(score) as quality_per_investigator_site
-from
-	feasibility_import.kri_xlsx
-where
-	kriname in ('MVRATE', 'SDRATE', 'SFRATE', 'IPDRATE', 'TDRATE', 'SAERATE', 'MQRT', 'SQRATE', 'DET')
-	and 
-	score is not null
-	and
-	score != 'NaN'
-group by ctms_site_row_id
-),
--- Get a CRA name for each site from ctms_team_members
-cra as (
-select distinct on (site_row_id)
-site_row_id as ctms_site_row_id,
-last_name || ', ' || fst_name as cra_name
-from feasibility_import.ctms_team_members
-where team_level = 'SITE_TEAM' and role_nm = 'CRA'
-order by site_row_id, start_dt desc
-)
-
-select
-	inv_ref.ctms_site_row_id,
-	inv_ref.investigator_id,
-	ctms_study_sites.pi_lst_name || ', ' || ctms_study_sites.pi_fst_name
-		as investigator_full_name,
-	ctms_study_sites.country,
-	ctms_study.study_num as study,
-	ctms_study.study_indc_icd9 as indication,
-	ctms_study.portfolio,
-	ctms_study.program,
-	ctms_study.study_phase as phase,
-	cra.cra_name,
-	ctms_study_sites.pi_email as investigator_email,
-	ctms_study_sites.site_name,
-	ctms_study_sites.study_site_num as site_number,
-	kri_average.quality_per_investigator_site,
-	kri_scores.ipdrate_score,
-	kri_scores.tdrate_score,
-	kri_scores.sdrate_score,
-	kri_scores.aerate_score,
-	kri_scores.saerate_score,
-	kri_scores.mvrate_score,
-	kri_scores.sfrate_score,
-	kri_scores.det_score,
-	kri_scores.sqrate_score,
-	kri_scores.mqrt_score,
-	kri_enrollment.enrollment_performance
-from
-	feasibility_import.investigator_reference_ctms_citeline_v inv_ref
-left join feasibility_import.ctms_study_sites on
-	inv_ref.ctms_site_row_id = ctms_study_sites.site_row_id
-left join feasibility_import.ctms_study on
-	ctms_study_sites.study_row_id = ctms_study.ctms_study_row_id
-left join cra on
-	inv_ref.ctms_site_row_id = cra.ctms_site_row_id
-left join kri_scores on
-	inv_ref.ctms_site_row_id = kri_scores.ctms_site_row_id
-left join kri_enrollment on
-	inv_ref.ctms_site_row_id = kri_enrollment.ctms_site_row_id
-left join kri_average on
-	inv_ref.ctms_site_row_id = kri_average.ctms_site_row_id
-where
-	inv_ref.investigator_id is not null
+-- View indexes:
+CREATE INDEX ix_kri_v_investigator_full_name ON feasibility_import.beigene_investigator_kri_v USING btree (investigator_full_name);
+CREATE INDEX ix_kri_v_investigator_id ON feasibility_import.beigene_investigator_kri_v USING btree (investigator_id);

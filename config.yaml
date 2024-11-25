@@ -35,6 +35,10 @@ workbench:
        target_table: ctms_team_members
        target_schema: feasibility_import
        active: true
+     - file: queries/ctms_milestones.sql
+       target_table: ctms_milestones
+       target_schema: feasibility_import
+       active: true
     ClinicalAnalytics:
      - file: queries/citeline_investigator_id_to_trial_id.sql
        target_table: citeline_investigator_id_to_trial_id
@@ -76,13 +80,9 @@ workbench:
        target_table: citeline_investigator
        target_schema: feasibility_import
        active: true
-    DSDI_DEV:
-     - file: queries/citeline_investigator_metrics.sql
-       target_table: citeline_investigator_metrics
-       target_schema: feasibility_import
-       active: true
-     - file: queries/beigene_investigator_kri.sql
-       target_table: beigene_investigator_kri
+    EU_EDW:
+     - file: queries/bece_sf_mp_accounts.sql
+       target_table: bece_sf_mp_accounts
        target_schema: feasibility_import
        active: true
 dev:
@@ -122,6 +122,10 @@ dev:
        target_table: ctms_team_members
        target_schema: feasibility_import
        active: true
+     - file: queries/ctms_milestones.sql
+       target_table: ctms_milestones
+       target_schema: feasibility_import
+       active: true
     ClinicalAnalytics:
      - file: queries/citeline_investigator_id_to_trial_id.sql
        target_table: citeline_investigator_id_to_trial_id
@@ -163,13 +167,9 @@ dev:
        target_table: citeline_investigator
        target_schema: feasibility_import
        active: true
-    DSDI_DEV:
-     - file: queries/citeline_investigator_metrics.sql
-       target_table: citeline_investigator_metrics
-       target_schema: feasibility_import
-       active: true
-     - file: queries/beigene_investigator_kri.sql
-       target_table: beigene_investigator_kri
+    EU_EDW:
+     - file: queries/bece_sf_mp_accounts.sql
+       target_table: bece_sf_mp_accounts
        target_schema: feasibility_import
        active: true
 test:
@@ -209,6 +209,10 @@ test:
        target_table: ctms_team_members
        target_schema: feasibility_import
        active: true
+     - file: queries/ctms_milestones.sql
+       target_table: ctms_milestones
+       target_schema: feasibility_import
+       active: true
     ClinicalAnalytics:
      - file: queries/citeline_investigator_id_to_trial_id.sql
        target_table: citeline_investigator_id_to_trial_id
@@ -250,13 +254,9 @@ test:
        target_table: citeline_investigator
        target_schema: feasibility_import
        active: true
-    DSDI_DEV:
-     - file: queries/citeline_investigator_metrics.sql
-       target_table: citeline_investigator_metrics
-       target_schema: feasibility_import
-       active: true
-     - file: queries/beigene_investigator_kri.sql
-       target_table: beigene_investigator_kri
+    EU_EDW:
+     - file: queries/bece_sf_mp_accounts.sql
+       target_table: bece_sf_mp_accounts
        target_schema: feasibility_import
        active: true
 prod:
@@ -296,6 +296,10 @@ prod:
        target_table: ctms_team_members
        target_schema: feasibility_import
        active: true
+     - file: queries/ctms_milestones.sql
+       target_table: ctms_milestones
+       target_schema: feasibility_import
+       active: true
     ClinicalAnalytics:
      - file: queries/citeline_investigator_id_to_trial_id.sql
        target_table: citeline_investigator_id_to_trial_id
@@ -337,12 +341,8 @@ prod:
        target_table: citeline_investigator
        target_schema: feasibility_import
        active: true
-    DSDI_DEV:
-     - file: queries/citeline_investigator_metrics.sql
-       target_table: citeline_investigator_metrics
-       target_schema: feasibility_import
-       active: true
-     - file: queries/beigene_investigator_kri.sql
-       target_table: beigene_investigator_kri
+    EU_EDW:
+     - file: queries/bece_sf_mp_accounts.sql
+       target_table: bece_sf_mp_accounts
        target_schema: feasibility_import
        active: true
