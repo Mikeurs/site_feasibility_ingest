@@ -17,7 +17,7 @@ cache:
 lint:
   image: python:3.9-slim
   tags:
-    - docker
+    - k8s
   stage: test
   before_script:
     - python --version
@@ -40,12 +40,18 @@ lint:
   # Use the official docker image.
   image: docker:cli
   tags: 
-    - shell
+    - k8s
   stage: build
   services:
     - docker:dind
   variables:
     DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_TLS_VERIFY: 1
+    DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+
   before_script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   # All branches are tagged with branch/tag name
@@ -74,3 +80,13 @@ build-dev:
   extends: .docker-build
   rules:
     - if: '$CI_COMMIT_BRANCH != "staging" && $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"'
+
+sast:
+  stage: test
+  tags: 
+  - k8s
+  cache: []
+  script:
+    - /analyzer run
+include:
+- template: Security/SAST.gitlab-ci.yml

@@ -43,8 +43,8 @@ def orchestrate(config: dict, secrets: dict) -> None:
             source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA'  ,'', 'NA/Dummy'); END;")
         elif source_name == "ClinicalAnalytics":
             source = PyodbcDatabase(secrets["clinicalanalytics_connection_str"])
-        elif source_name == "DSDI_DEV":
-            source = PyodbcDatabase(secrets["dsdi_dev_connection_str"])
+        elif source_name == "EU_EDW":
+            source = PyodbcDatabase(secrets["eu_edw_connection_str"])
         else:
             raise ValueError("Unrecognized source database in config")
 
