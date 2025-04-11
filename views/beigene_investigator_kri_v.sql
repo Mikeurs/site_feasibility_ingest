@@ -70,7 +70,6 @@ AS WITH kri_scores AS (
      LEFT JOIN kri_enrollment ON inv_ref.ctms_site_row_id = kri_enrollment.ctms_site_row_id
      LEFT JOIN kri_average ON inv_ref.ctms_site_row_id = kri_average.ctms_site_row_id
 	 LEFT JOIN feasibility_import.bece_sf_mp_accounts ON inv_ref.investigator_id = bece_sf_mp_accounts.citeline_investigator_id
-  WHERE inv_ref.investigator_id IS NOT NULL
 WITH DATA;
 
 -- View indexes:

@@ -14,6 +14,7 @@ begin
  execute 'refresh materialized view feasibility_import.filter_trial_therapeutic_areas_v';
  execute 'refresh materialized view feasibility_import.filter_trialphase_v';
  execute 'refresh materialized view feasibility_import.filter_trialstatus_v';
+ execute 'refresh materialized view feasibility_import.site_activation_schedule_v';
 end;
 $procedure$
 ;
