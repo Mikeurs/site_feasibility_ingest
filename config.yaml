@@ -13,6 +13,12 @@ workbench:
       filepath: "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_score.xlsx"
     kri_errate:
       filepath: "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_errate.xlsx"
+  databricks:
+    server_hostname: "adb-225978373191029.9.azuredatabricks.net"
+    http_path: "/sql/1.0/warehouses/273609157f7bbc4a"
+    access_token: "odr_token"
+    catalog: "dev_rd_odr"
+    active: true
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql
@@ -83,6 +89,11 @@ workbench:
     EU_EDW:
      - file: queries/bece_sf_mp_accounts.sql
        target_table: bece_sf_mp_accounts
+       target_schema: feasibility_import
+       active: true
+    ODR:
+     - file: queries/odr_potential_site_list.sql
+       target_table: odr_potential_site_list
        target_schema: feasibility_import
        active: true
 dev:
@@ -100,6 +111,12 @@ dev:
       filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_score.xlsx"
     kri_errate:
       filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_errate.xlsx"
+  databricks:
+    server_hostname: "adb-225978373191029.9.azuredatabricks.net"
+    http_path: "/sql/1.0/warehouses/273609157f7bbc4a"
+    access_token: "odr_token"
+    catalog: "dev_rd_odr"
+    active: true
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql
@@ -170,6 +187,11 @@ dev:
     EU_EDW:
      - file: queries/bece_sf_mp_accounts.sql
        target_table: bece_sf_mp_accounts
+       target_schema: feasibility_import
+       active: true
+    ODR:
+     - file: queries/odr_potential_site_list.sql
+       target_table: odr_potential_site_list
        target_schema: feasibility_import
        active: true
 test:
@@ -187,6 +209,12 @@ test:
       filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_score.xlsx"
     kri_errate:
       filepath: "/mnt/usrfiles/bgcrh/support/dsdi_test/site_feasibility_ingest/kri_errate.xlsx"
+  databricks:
+    server_hostname: "adb-4031099705271503.3.azuredatabricks.net"
+    http_path: "/sql/1.0/warehouses/f8a2a82f3f56a5a7"
+    access_token: "odr_token"
+    catalog: "val_rd_odr"
+    active: true
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql
@@ -257,6 +285,11 @@ test:
     EU_EDW:
      - file: queries/bece_sf_mp_accounts.sql
        target_table: bece_sf_mp_accounts
+       target_schema: feasibility_import
+       active: true
+    ODR:
+     - file: queries/odr_potential_site_list.sql
+       target_table: odr_potential_site_list
        target_schema: feasibility_import
        active: true
 prod:
@@ -274,6 +307,12 @@ prod:
       filepath: "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_score.xlsx"
     kri_errate:
       filepath: "/mnt/usrfiles/bgcrh/csm/ad_hoc/site_quality/dev/reports/kri/kri_errate.xlsx"
+  databricks:
+    server_hostname: "adb-377080708060607.7.azuredatabricks.net"
+    http_path: "/sql/1.0/warehouses/659f70531756d769"
+    access_token: "odr_token"
+    catalog: "prod_rd_odr"
+    active: true
   queries:
     CEDAR:
      - file: queries/ctms_compound.sql
@@ -344,5 +383,10 @@ prod:
     EU_EDW:
      - file: queries/bece_sf_mp_accounts.sql
        target_table: bece_sf_mp_accounts
+       target_schema: feasibility_import
+       active: true
+    ODR:
+     - file: queries/odr_potential_site_list.sql
+       target_table: odr_potential_site_list
        target_schema: feasibility_import
        active: true

@@ -7,6 +7,7 @@ from typing import Union
 from site_feasibility_ingest.oracle_database import OracleDatabase
 from site_feasibility_ingest.pyodbc_database import PyodbcDatabase
 from site_feasibility_ingest.postgres_database import PsycopgDatabase
+from site_feasibility_ingest.databricks_database import DatabricksDatabase
 from site_feasibility_ingest.status import Status
 from site_feasibility_ingest.read_smartsheet import get_smartsheet
 from site_feasibility_ingest.read_xlsx import get_kri_xlsx_data
@@ -37,7 +38,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
         logger.info(f"Starting ingestion for {source_name} database queries")
 
         # Connect to source
-        source: Union[PyodbcDatabase, OracleDatabase]
+        source: Union[PyodbcDatabase, OracleDatabase, DatabricksDatabase]
         if source_name == "CEDAR":
             source = OracleDatabase(secrets["cedar_connection"])
             source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA'  ,'', 'NA/Dummy'); END;")
@@ -45,6 +46,12 @@ def orchestrate(config: dict, secrets: dict) -> None:
             source = PyodbcDatabase(secrets["clinicalanalytics_connection_str"])
         elif source_name == "EU_EDW":
             source = PyodbcDatabase(secrets["eu_edw_connection_str"])
+        elif source_name == "ODR":
+            server_hostname = config['databricks']["server_hostname"]
+            http_path = config['databricks']["http_path"]
+            access_token = secrets[config['databricks']["access_token"]]
+            source = DatabricksDatabase(server_hostname,http_path,access_token)
+            source.execute(f"USE CATALOG {config['databricks']['catalog']}")
         else:
             raise ValueError("Unrecognized source database in config")
 
@@ -76,6 +83,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 staging.execute(
                     f"TRUNCATE TABLE {query['target_schema']}.{query['target_table']}"
                 )
+                # Writing to the target database
                 staging.copy_from(result, query["target_schema"], query["target_table"])
 
                 # Verify row counts are equal

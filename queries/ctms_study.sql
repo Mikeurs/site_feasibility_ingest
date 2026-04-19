@@ -57,6 +57,7 @@ st.X_HSGBU_SUBJECT_FORM AS edc_subject_form,
 st.X_HSGBU_VISIT_FORM AS edc_visit_form,
 st.X_HSGBU_EDC_ENV AS edc_env,
 st.X_HSGBU_ENR_FORM AS edc_enrollment_form,
+st.CL_PGM_ID AS program_id,
 'etl.user' AS etl_by,
 sysdate AS etl_at
 FROM CTMS_CDA.v_s_cl_ptcl_ls st

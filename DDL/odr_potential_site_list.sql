@@ -1,0 +1,17 @@
+CREATE TABLE feasibility_import.odr_potential_site_list (
+investigator_name text NULL,
+investigator_id text NULL,
+specialty text NULL,
+investigator_email text NULL,
+investigator_phone text NULL,
+institution_id text NULL,
+institution_name text NULL,
+institution_country text NULL,
+institution_city text NULL,
+institution_address text NULL,
+institution_type text NULL,
+affiliation_between_investigator_and_site text NULL,
+institution_has_worked_with_beone_trials text NULL,
+investigator_has_worked_with_beone_trials text NULL,
+etl_by text NULL,
+etl_at timestamp NULL)
