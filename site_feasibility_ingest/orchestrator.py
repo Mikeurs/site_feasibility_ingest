@@ -83,9 +83,9 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 staging.execute(
                     f"TRUNCATE TABLE {query['target_schema']}.{query['target_table']}"
                 )
+                #logger.info(f"dataframe type is {type(result)}")
                 # Writing to the target database
                 staging.copy_from(result, query["target_schema"], query["target_table"])
-
                 # Verify row counts are equal
                 logger.info(
                     f"Verifying row counts in {query['target_table']} are equal to dataframe"

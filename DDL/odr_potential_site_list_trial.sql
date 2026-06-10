@@ -1,0 +1,15 @@
+CREATE TABLE feasibility_import.odr_potential_site_list_trial (
+trial_id INT,
+trial_phase text NULL,
+trial_status text NULL,
+trial_start_date DATE,
+enrollment_close_date DATE,
+primary_completion_date DATE,
+full_completion_date DATE,
+date_type text NULL,
+protocol_id text NULL,
+therapeutic_area text NULL,
+disease text NULL,
+patient_segment text NULL,
+etl_by text NULL,
+etl_at text NULL)
